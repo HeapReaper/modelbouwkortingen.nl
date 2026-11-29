@@ -350,6 +350,7 @@ export const es: Dictionary = {
     featured: "La mejor oferta del momento",
     saveSr: "Ahorra {amount}",
     rcTitle: "Modelos RC",
+    dealsSuffix: "en oferta",
     rcSubtitle:
       "Solo modelos completos: coches, aviones, helicópteros y drones",
     discordTitle: "Únete a nuestra comunidad en Discord",

@@ -1,5 +1,4 @@
-import { Car, Flame, Sparkles } from "lucide-react";
-import Link from "next/link";
+import { Flame, Sparkles } from "lucide-react";
 import { Suspense } from "react";
 import { DealGridSkeleton } from "@/components/deals/DealGrid";
 import { DealRow } from "@/components/deals/DealRow";
@@ -7,7 +6,6 @@ import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { DiscordCommunity } from "@/components/home/DiscordCommunity";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
-import { ShopCards } from "@/components/home/ShopCards";
 import { NewsletterSignup } from "@/components/newsletter/NewsletterSignup";
 import { FeaturedDeals } from "@/components/promo/FeaturedDeals";
 import { FeaturedShops } from "@/components/promo/FeaturedShops";
@@ -26,9 +24,11 @@ export default function Home() {
         <FeaturedDeals />
       </Suspense>
 
-      <Suspense fallback={<RowSkeleton />}>
-        <RcModelsRow />
-      </Suspense>
+      {RC_MODEL_CATEGORIES.map((slug) => (
+        <Suspense key={slug} fallback={<RowSkeleton />}>
+          <CategoryDealsRow slug={slug} />
+        </Suspense>
+      ))}
 
       <Suspense fallback={<RowSkeleton />}>
         <TopDealsRow />
@@ -45,42 +45,24 @@ export default function Home() {
       <Suspense fallback={null}>
         <FeaturedShops />
       </Suspense>
-      <ShopCards />
       <HowItWorks />
     </div>
   );
 }
 
-async function RcModelsRow() {
-  const { lang, dict, href } = await getI18n();
-  const deals = await localizeDeals(
-    await getTopDeals(12, RC_MODEL_CATEGORIES, true),
-    lang,
-  );
+async function CategoryDealsRow({ slug }: { slug: string }) {
+  const { lang, dict } = await getI18n();
+  const deals = await localizeDeals(await getTopDeals(12, [slug], true), lang);
+  const category = getCategory(slug);
+  const Icon = category?.icon ?? Flame;
   return (
     <DealRow
-      title={dict.home.rcTitle}
-      subtitle={dict.home.rcSubtitle}
+      title={`${dict.categories[slug].name} ${dict.home.dealsSuffix}`}
+      subtitle={dict.categories[slug].description}
+      href={`/categorie/${slug}`}
       deals={deals}
-      icon={<Car className="size-7 text-primary" />}
-    >
-      {/* /aanbiedingen filtert op één categorie, dus een link per categorie. */}
-      <div className="flex flex-wrap gap-2">
-        {RC_MODEL_CATEGORIES.map((slug) => {
-          const Icon = getCategory(slug)?.icon ?? Car;
-          return (
-            <Link
-              key={slug}
-              href={href(`/categorie/${slug}`)}
-              className="flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary"
-            >
-              <Icon className="size-4 text-primary" />
-              {dict.categories[slug].name}
-            </Link>
-          );
-        })}
-      </div>
-    </DealRow>
+      icon={<Icon className="size-7 text-primary" />}
+    />
   );
 }
 

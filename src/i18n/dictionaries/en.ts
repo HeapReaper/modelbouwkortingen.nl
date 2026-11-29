@@ -338,6 +338,7 @@ export const en: Dictionary = {
     statUpdated: "updated {ago}",
     featured: "Top deal right now",
     saveSr: "Save {amount}",
+    dealsSuffix: "on sale",
     rcTitle: "RC models",
     rcSubtitle:
       "Complete models only: cars, planes, helicopters and drones",

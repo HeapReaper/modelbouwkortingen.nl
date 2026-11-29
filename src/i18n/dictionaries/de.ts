@@ -346,6 +346,7 @@ export const de: Dictionary = {
     featured: "Top-Angebot im Moment",
     saveSr: "Spare {amount}",
     rcTitle: "RC-Modelle",
+    dealsSuffix: "im Angebot",
     rcSubtitle:
       "Nur komplette Modelle: Autos, Flugzeuge, Helikopter und Drohnen",
     discordTitle: "Tausche dich auf unserem Discord-Server aus",

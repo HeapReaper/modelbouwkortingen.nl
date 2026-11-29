@@ -340,6 +340,7 @@ export const nl = {
     statUpdated: "bijgewerkt {ago}",
     featured: "Topdeal van dit moment",
     saveSr: "Bespaar {amount}",
+    dealsSuffix: "in de aanbieding",
     rcTitle: "RC-modellen",
     rcSubtitle:
       "Alleen complete modellen: auto's, vliegtuigen, helicopters en drones",
