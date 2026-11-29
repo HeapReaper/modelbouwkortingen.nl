@@ -57,19 +57,25 @@ func berlinskiStock(sel *goquery.Selection) *bool {
 
 func berlinskiImage(doc *goquery.Document, main *goquery.Selection, baseURL string) string {
 	image := main.Find(`[itemprop="image"]`).First()
-	for _, name := range []string{"href", "data-preview", "data-lazy-src", "data-original", "data-src", "src", "content"} {
-		if value := attr(image, name); value != "" {
-			return parse.AbsURL(baseURL, value)
-		}
-	}
-	if value := attr(image, "srcset"); value != "" {
-		return parse.AbsURL(baseURL, srcsetFirst(value))
-	}
-	// Sommige templates zetten itemprop op een container en de echte URL op de img.
-	if image.Is("img") == false {
-		if img := image.Find("img").First(); img.Length() > 0 {
-			if value := imgSrc(img); value != "" {
+	for _, candidate := range []*goquery.Selection{
+		image,
+		doc.Find(".product-gallery a[href], .product-gallery [data-preview], .product-gallery img").First(),
+		doc.Find(".product-gallery-image img, .product-image img").First(),
+	} {
+		for _, name := range []string{"href", "data-preview", "data-lazy-src", "data-original", "data-src", "src", "content"} {
+			if value := attr(candidate, name); value != "" {
 				return parse.AbsURL(baseURL, value)
+			}
+		}
+		if value := attr(candidate, "srcset"); value != "" {
+			return parse.AbsURL(baseURL, srcsetFirst(value))
+		}
+		// Sommige templates zetten itemprop op een container en de echte URL op de img.
+		if candidate.Length() > 0 && !candidate.Is("img") {
+			if img := candidate.Find("img").First(); img.Length() > 0 {
+				if value := imgSrc(img); value != "" {
+					return parse.AbsURL(baseURL, value)
+				}
 			}
 		}
 	}

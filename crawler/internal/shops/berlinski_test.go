@@ -55,3 +55,18 @@ func TestBerlinskiGermanVAT(t *testing.T) {
 		t.Fatalf("product: %+v", p)
 	}
 }
+
+func TestBerlinskiGalleryImageFallback(t *testing.T) {
+	page := `<html><body><div itemscope itemtype="http://schema.org/Product">
+		<h1 itemprop="name">RC model</h1><input id="menge_123">
+		<div itemprop="offers"><span itemprop="price">10.00</span></div>
+	</div><div class="product-gallery"><a href="/img_big/model.jpg"><img src="/img_shop/model_preview.jpg"></a></div></body></html>`
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(page))
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := (&Berlinski{}).ParseProduct("https://www.modellbau-berlinski.de/model", doc)
+	if p == nil || p.ImageURL != "https://www.modellbau-berlinski.de/img_big/model.jpg" {
+		t.Fatalf("afbeelding niet uit productgalerij gehaald: %+v", p)
+	}
+}
