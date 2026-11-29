@@ -55,6 +55,16 @@ func berlinskiStock(sel *goquery.Selection) *bool {
 	return inStockFrom(strings.Contains(html, "smilie-gruen"), strings.Contains(html, "smilie-rot"))
 }
 
+func berlinskiImage(doc *goquery.Document, main *goquery.Selection, baseURL string) string {
+	image := main.Find(`[itemprop="image"]`).First()
+	for _, name := range []string{"href", "data-preview", "src", "content"} {
+		if value := attr(image, name); value != "" {
+			return parse.AbsURL(baseURL, value)
+		}
+	}
+	return firstNonEmpty(parse.MetaContent(doc, "og:image"), parse.MetaContent(doc, "og:image:secure_url"))
+}
+
 func (s *Berlinski) ParseListing(pageURL string, doc *goquery.Document) ([]parse.Product, string) {
 	var out []parse.Product
 	specific, all := berlinskiCrumbs(doc)
@@ -119,7 +129,7 @@ func (s *Berlinski) ParseProduct(pageURL string, doc *goquery.Document) *parse.P
 		Name:       parse.Clean(main.Find(`[itemprop="name"]`).First().Text()),
 		SKU:        parse.Clean(main.Find(`[itemprop="sku"]`).First().Text()),
 		Brand:      parse.Clean(brand),
-		ImageURL:   parse.AbsURL(s.BaseURL(), attr(main.Find(`[itemprop="image"]`).First(), "href")),
+		ImageURL:   berlinskiImage(doc, main, s.BaseURL()),
 		Price:      nlPrice(parse.Price(offer.Find(`[itemprop="price"]`).First().Text()), doc.Find(".price-additional-info").First().Text()),
 		InStock:    parse.Availability(attr(offer.Find(`[itemprop="availability"]`).First(), "content")),
 	}
