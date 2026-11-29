@@ -1,7 +1,6 @@
 # Modelbouwkortingen.nl
 
-> **Dit is een AI-project.** De code (website en crawler) is grotendeels geschreven met AI, met
-> [Claude Code](https://claude.com/claude-code), en daarna door een mens nagekeken, getest en
+> **Dit is een AI-project.** De code (website en crawler) is grotendeels geschreven met AI, en daarna door een mens nagekeken, getest en
 > uitgerold.
 
 Kortingssite voor RC/modelbouw. Een Go-crawler volgt de producten van 79 Nederlandse, Belgische, Duitse,

@@ -271,13 +271,15 @@ const TOP_DEALS_CHUNK = 100;
 export async function getTopDeals(
   limit = 12,
   categories?: string[],
+  completeModelsOnly = false,
 ): Promise<Deal[]> {
   await connection();
   if (!isDbConfigured())
     return filterDemo({ sort: "korting" })
       .deals.filter((d) => categories?.includes(d.categorySlug) ?? true)
+      .filter((d) => !completeModelsOnly || isCompleteModelDeal(d))
       .slice(0, limit);
-  const key = `top:${limit}:${categories?.join(",") ?? ""}`;
+  const key = `top:${limit}:${categories?.join(",") ?? ""}:${completeModelsOnly}`;
   return cached(key, 60_000, async () => {
     // Maximaal 4 per shop zodat één shop de rij niet domineert. Niet per shop een query: met
     // ~80 shops tegelijk zat de hele pool vol en kregen bezoekers een timeout. In plaats
@@ -294,6 +296,12 @@ export async function getTopDeals(
           shop: { enabled: true },
           imageUrl: { not: null },
           ...(categories ? { categorySlug: { in: categories } } : {}),
+          ...(completeModelsOnly ? { NOT: RC_MODEL_PART_TERMS.map((term) => ({
+            OR: [
+              { name: { contains: term, mode: "insensitive" as const } },
+              { shopCategory: { contains: term, mode: "insensitive" as const } },
+            ],
+          })) } : {}),
         },
         orderBy: [{ discountPercent: "desc" }, { id: "asc" }],
         take: TOP_DEALS_CHUNK,
@@ -310,6 +318,21 @@ export async function getTopDeals(
     }
     return withPriceInsights(picked);
   });
+}
+
+const RC_MODEL_PART_TERMS = [
+  "onderdeel", "onderdelen", "ersatzteil", "ersatzteile", "spare part", "spare parts",
+  "replacement", "connector", "kabel", "cable", "propeller", "rotor blade",
+  "rotorblatt", "gear", "tandwiel", "bearing", "lager", "screw", "schraube",
+  "bolt", "servo", "akku", "batter", "charger", "lader", "zender", "transmitter",
+  "receiver", "ontvanger", "body shell", "carrosserie", "linkage", "motor mount",
+  "engine mount", "stang", "houder", "bracket", "handwheel", "handwiel", "hand wheel",
+  "relingspaal", "relingpaal", "reddingsboei",
+];
+
+function isCompleteModelDeal(deal: Deal): boolean {
+  const text = `${deal.name} ${deal.shopCategory ?? ""}`.toLocaleLowerCase();
+  return !RC_MODEL_PART_TERMS.some((term) => text.includes(term));
 }
 
 /**

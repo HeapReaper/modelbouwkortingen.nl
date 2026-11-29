@@ -52,7 +52,7 @@ export default function Home() {
 async function RcModelsRow() {
   const { lang, dict, href } = await getI18n();
   const deals = await localizeDeals(
-    await getTopDeals(12, RC_MODEL_CATEGORIES),
+    await getTopDeals(12, RC_MODEL_CATEGORIES, true),
     lang,
   );
   return (
