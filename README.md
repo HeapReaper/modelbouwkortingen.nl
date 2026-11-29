@@ -131,7 +131,10 @@ koppelt het domein aan de `web`-service via `SERVICE_FQDN_WEB_3000`. Stel in Coo
 | `/admin` | Admin panel: status van database/SMTP/LibreTranslate/crawler, testmail, live crawlerstatus, handmatig een shop crawlen, 429's, crawl-rondes, grafiek, bezoekers, kliks, berichten, webshops aan/uit, telefoonnummers en social media (Basic Auth) |
 | `/api/stats` | JSON met alle statistieken (Basic Auth of `Bearer STATS_TOKEN`) |
 | `/api/producten` | JSON-zoek-API over alle producten (`GET` of `POST`, `Bearer INTERNAL_API_TOKEN` of admin-login); geeft naam, prijs, afbeelding-URL, leverancier e.d. terug |
+| `/api/deals` | JSON-zoek-API voor actieve deals (`GET` of `POST`, dezelfde filters en beveiliging als `/api/producten`); filter met `categorie=rc-autos`, `drones`, `helicopters`, `vliegtuigen` of `boten` |
 | `/api/health` | Publieke health check |
+
+Voorbeelden: `/api/deals?categorie=auto`, `/api/deals?categorie=drone`, `/api/deals?categorie=heli`, `/api/deals?categorie=vliegtuig` en `/api/deals?categorie=boot`. De route ondersteunt ook de categorie-slugs van `/api/producten`.
 
 ### Talen (Nederlands, Engels, Duits)
 
@@ -389,7 +392,7 @@ Zie `.env.example` voor alle variabelen. De belangrijkste:
 | --- | --- | --- |
 | `DATABASE_URL` | beide | — (website: demo-modus) |
 | `ADMIN_PASSWORD` / `ADMIN_USER` | website | admin uit / `admin` |
-| `INTERNAL_API_TOKEN` | website | — (vereist voor `/api/producten`, of gebruik admin-login) |
+| `INTERNAL_API_TOKEN` | website | — (vereist voor `/api/producten` en `/api/deals`, of gebruik admin-login) |
 | `CRAWLER_STATS_URL` | website | — |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | website | — / `587` (zonder SMTP: geen mail) |
 | `MAIL_FROM` | website | — |
