@@ -347,7 +347,11 @@ export const de: Dictionary = {
     saveSr: "Spare {amount}",
     rcTitle: "RC-Modelle",
     rcSubtitle:
-      "Nur komplette Modelle: Autos, Flugzeuge, Helikopter, Drohnen und Boote",
+      "Nur komplette Modelle: Autos, Flugzeuge, Helikopter und Drohnen",
+    discordTitle: "Tausche dich auf unserem Discord-Server aus",
+    discordText:
+      "Tritt dem Modelbouw NL/BE Discord-Server bei und sprich mit anderen Modellbauern über RC-Modelle, Ersatzteile und Angebote.",
+    discordButton: "Discord-Server beitreten",
     topTitle: "Größte Rabatte",
     topSubtitle: "Die höchsten Rabatte im Moment",
     newTitle: "Neu dabei",

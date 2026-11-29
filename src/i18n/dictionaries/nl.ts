@@ -342,7 +342,11 @@ export const nl = {
     saveSr: "Bespaar {amount}",
     rcTitle: "RC-modellen",
     rcSubtitle:
-      "Alleen complete modellen: auto's, vliegtuigen, helicopters, drones en boten",
+      "Alleen complete modellen: auto's, vliegtuigen, helicopters en drones",
+    discordTitle: "Praat mee op onze Discord-server",
+    discordText:
+      "Word lid van de Modelbouw NL/BE Discord-server en praat met andere modelbouwers over RC, onderdelen en aanbiedingen.",
+    discordButton: "Lid worden van Discord",
     topTitle: "Grootste kortingen",
     topSubtitle: "De hoogste kortingspercentages van dit moment",
     newTitle: "Net binnen",

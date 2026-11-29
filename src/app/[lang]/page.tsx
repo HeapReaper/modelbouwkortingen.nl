@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { DealGridSkeleton } from "@/components/deals/DealGrid";
 import { DealRow } from "@/components/deals/DealRow";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
+import { DiscordCommunity } from "@/components/home/DiscordCommunity";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { ShopCards } from "@/components/home/ShopCards";
@@ -38,6 +39,7 @@ export default function Home() {
       </Suspense>
 
       <NewsletterSignup />
+      <DiscordCommunity />
 
       <CategoryGrid />
       <Suspense fallback={null}>

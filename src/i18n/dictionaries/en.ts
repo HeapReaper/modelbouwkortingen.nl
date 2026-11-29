@@ -340,7 +340,11 @@ export const en: Dictionary = {
     saveSr: "Save {amount}",
     rcTitle: "RC models",
     rcSubtitle:
-      "Complete models only: cars, planes, helicopters, drones and boats",
+      "Complete models only: cars, planes, helicopters and drones",
+    discordTitle: "Join the conversation on Discord",
+    discordText:
+      "Join the Modelbouw NL/BE Discord server and chat with fellow hobbyists about RC models, parts and deals.",
+    discordButton: "Join the Discord server",
     topTitle: "Biggest discounts",
     topSubtitle: "The highest discount percentages right now",
     newTitle: "Just in",
