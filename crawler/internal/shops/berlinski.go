@@ -57,9 +57,20 @@ func berlinskiStock(sel *goquery.Selection) *bool {
 
 func berlinskiImage(doc *goquery.Document, main *goquery.Selection, baseURL string) string {
 	image := main.Find(`[itemprop="image"]`).First()
-	for _, name := range []string{"href", "data-preview", "src", "content"} {
+	for _, name := range []string{"href", "data-preview", "data-lazy-src", "data-original", "data-src", "src", "content"} {
 		if value := attr(image, name); value != "" {
 			return parse.AbsURL(baseURL, value)
+		}
+	}
+	if value := attr(image, "srcset"); value != "" {
+		return parse.AbsURL(baseURL, srcsetFirst(value))
+	}
+	// Sommige templates zetten itemprop op een container en de echte URL op de img.
+	if image.Is("img") == false {
+		if img := image.Find("img").First(); img.Length() > 0 {
+			if value := imgSrc(img); value != "" {
+				return parse.AbsURL(baseURL, value)
+			}
 		}
 	}
 	return firstNonEmpty(parse.MetaContent(doc, "og:image"), parse.MetaContent(doc, "og:image:secure_url"))
