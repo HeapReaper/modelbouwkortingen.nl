@@ -52,3 +52,15 @@ export function isCronAuthorized(authorization: string | null) {
     safeEqual(authorization.slice(7), cronToken ?? "");
   return viaCron || isAuthorized(authorization);
 }
+
+/**
+ * Voor interne API-routes (/api/producten): "Bearer <INTERNAL_API_TOKEN>", of de admin-login.
+ */
+export function isApiAuthorized(authorization: string | null) {
+  const apiToken = process.env.INTERNAL_API_TOKEN;
+  const viaToken =
+    Boolean(apiToken) &&
+    authorization?.startsWith("Bearer ") === true &&
+    safeEqual(authorization.slice(7), apiToken ?? "");
+  return viaToken || isAuthorized(authorization);
+}

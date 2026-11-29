@@ -131,6 +131,7 @@ koppelt het domein aan de `web`-service via `SERVICE_FQDN_WEB_3000`. Stel in Coo
 | `/api/crawler/controleren` | Zoekt crawl-rondes met opvallend weinig producten en meldt ze (idem) |
 | `/admin` | Admin panel: status van database/SMTP/LibreTranslate/crawler, testmail, live crawlerstatus, handmatig een shop crawlen, 429's, crawl-rondes, grafiek, bezoekers, kliks, berichten, webshops aan/uit, telefoonnummers en social media (Basic Auth) |
 | `/api/stats` | JSON met alle statistieken (Basic Auth of `Bearer STATS_TOKEN`) |
+| `/api/producten` | JSON-zoek-API over alle producten (`GET` of `POST`, `Bearer INTERNAL_API_TOKEN` of admin-login); geeft naam, prijs, afbeelding-URL, leverancier e.d. terug |
 | `/api/health` | Publieke health check |
 
 ### Talen (Nederlands, Engels, Duits)
@@ -389,6 +390,7 @@ Zie `.env.example` voor alle variabelen. De belangrijkste:
 | --- | --- | --- |
 | `DATABASE_URL` | beide | — (website: demo-modus) |
 | `ADMIN_PASSWORD` / `ADMIN_USER` | website | admin uit / `admin` |
+| `INTERNAL_API_TOKEN` | website | — (vereist voor `/api/producten`, of gebruik admin-login) |
 | `CRAWLER_STATS_URL` | website | — |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | website | — / `587` (zonder SMTP: geen mail) |
 | `MAIL_FROM` | website | — |
