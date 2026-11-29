@@ -205,6 +205,7 @@ func (s *Store) UpsertProduct(ctx context.Context, shopID int, p parse.Product, 
 	var (
 		id               int64
 		prevPrice        float64
+		prevSKU          *string
 		prevOld          *float64
 		prevRef          *float64
 		prevDeal         bool
@@ -213,10 +214,10 @@ func (s *Store) UpsertProduct(ctx context.Context, shopID int, p parse.Product, 
 		prevShopCategory *string
 	)
 	err = tx.QueryRow(ctx, `
-		SELECT id, price::float8, old_price::float8, reference_price::float8, is_deal, baseline_since,
+		SELECT id, price::float8, sku, old_price::float8, reference_price::float8, is_deal, baseline_since,
 			category_slug, shop_category
 		FROM products WHERE shop_id=$1 AND external_id=$2 FOR UPDATE`, shopID, p.ExternalID).
-		Scan(&id, &prevPrice, &prevOld, &prevRef, &prevDeal, &baselineSince, &prevCategory, &prevShopCategory)
+		Scan(&id, &prevPrice, &prevSKU, &prevOld, &prevRef, &prevDeal, &baselineSince, &prevCategory, &prevShopCategory)
 	switch {
 	case errors.Is(err, pgx.ErrNoRows):
 		res.IsNew = true
@@ -237,9 +238,14 @@ func (s *Store) UpsertProduct(ctx context.Context, shopID int, p parse.Product, 
 	// resetBaseline: de prijs is na een deal weer gestegen; oudere historie telt niet meer mee.
 	var reference float64
 	resetBaseline := false
+	skuChanged := !res.IsNew && p.SKU != "" && prevSKU != nil && *prevSKU != "" && *prevSKU != p.SKU
 	switch {
 	case res.IsNew:
 		// Eerste waarneming: dit is de nulmeting.
+	case skuChanged:
+		// Webshops zoals Banggood tonen meerdere varianten onder één product-ID. Een andere SKU
+		// is een ander artikel; prijzen daarvan mogen niet met elkaars historie worden vergeleken.
+		resetBaseline = true
 	case prevDeal && p.Price > prevPrice+0.005:
 		resetBaseline = true
 	case prevDeal && prevRef != nil:
