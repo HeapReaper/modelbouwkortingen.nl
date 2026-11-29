@@ -122,3 +122,24 @@ func TestClassifyGerman(t *testing.T) {
 		}
 	}
 }
+
+func TestClassifyRejectsNonRCVehicleListings(t *testing.T) {
+	cases := []struct {
+		breadcrumbs []string
+		hint        string
+		name        string
+		want        string
+	}{
+		{[]string{"Flugzeuge"}, "", "GELI Focke Wulf FW 190 kartonnen model", "overig"},
+		{[]string{"Vliegtuigen"}, "", "GELI PANAVIA TORNADO DOOS MODEL", "overig"},
+		{[]string{"RC Flugzeuge"}, "", "Train rentrant EMA 9801A + FREIN planeur", "onderdelen"},
+		{[]string{"Flugzeuge"}, "", "Onbekend object 123", "overig"},
+		{[]string{"RC Flugzeuge"}, "", "E-flite Timber X 1.2m", "vliegtuigen"},
+		{nil, "Planeurs", "Kavan Alfa 1,5m", "vliegtuigen"},
+	}
+	for _, c := range cases {
+		if got := Classify(c.breadcrumbs, c.hint, "", c.name); got != c.want {
+			t.Errorf("Classify(%v, %q, %q) = %q, want %q", c.breadcrumbs, c.hint, c.name, got, c.want)
+		}
+	}
+}

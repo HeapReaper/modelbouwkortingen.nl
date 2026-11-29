@@ -155,7 +155,9 @@ func wooBreadcrumbs(cats []string) []string {
 		return cats
 	}
 	for _, c := range cats {
-		switch categorize.Classify([]string{c}, "", "", "") {
+		// Category labels are sufficient here: the WooCommerce feed is queried per
+		// shop listing, and this helper only picks the most specific vehicle category.
+		switch categorize.Classify([]string{c}, "", "", "RC model") {
 		case "drones", "helicopters", "vliegtuigen", "boten", "tanks", "werkvoertuigen", "rc-autos":
 			return []string{c}
 		}

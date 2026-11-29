@@ -19,6 +19,7 @@ var rules = []rule{
 	{"accus-laders", []string{"accu", "accus", "accu's", "lipo", "li-po", "lihv", "nimh", "li-ion", "lader", "laders", "oplader", "opladers", "charger", "voeding", "batterij", "batterijen", "battery", "batteries", "bateries", "lipos", "chargers", "akku", "akkus", "empfängerakku", "empfängerakkus", "empfaengerakkus", "senderakku", "ladegerät", "ladegeraet", "ladegeräte", "ladetechnik", "netzteil", "netzteile", "akkuweiche", "akkuweichen", "batterie", "batterien", "chargeur", "chargeurs", "alimentation", "alimentations", "piles", "batería", "baterías", "bateria", "baterias", "cargador", "cargadores", "caricabatterie", "caricatore", "caricatori", "alimentatore", "alimentatori", "carregador", "carregadores", "pilas"}},
 	{"gereedschap", []string{"gereedschap", "tools", "schroevendraaier", "inbussleutel", "steeksleutel", "tang", "werkstandaard", "car stand", "pitmat", "lijm", "klebstoffe", "epoxy", "soldeer", "verf", "paint", "lacquer", "primer", "spuitbus", "spray", "airbrush", "werkzeug", "werkzeuge", "werkstattzubehör", "werkstattzubehoer", "kleber", "klebstoff", "sekundenkleber", "farbe", "farben", "lötzinn", "lötkolben", "outil", "outils", "outillage", "tournevis", "colle", "colles", "peinture", "peintures", "graisse", "graisses", "huiles", "pince", "pinces", "fer à souder", "adhésifs", "glue", "glues", "grease", "herramienta", "herramientas", "pegamento", "pegamentos", "adhesivos", "pintura", "pinturas", "attrezzi", "attrezzatura", "utensili", "vernice", "vernici", "ferramenta", "ferramentas", "tinta", "tintas", "chave", "chaves", "óleo", "óleos", "oleo", "oleos", "aceite", "aceites", "olio", "lubrificantes", "lubricantes", "broca", "brocas", "machos de roscar", "roscado"}},
 	{"elektronica", []string{"elektronica", "electronica", "electronics", "flybarless systems", "servo", "servos", "servo's", "regelaar", "regelaars", "esc", "snelheidsregelaar", "snelheidsregelaars", "speed controller", "speed controllers", "brushless motor", "borstelmotor", "motoren", "motor", "motors", "gyro", "flight controller", "vliegcontroller", "fpv camera", "vtx", "verlichting", "led", "koelventilator", "koelventilatoren", "sound module", "geluidsmodule", "bec", "sensor", "elektronik", "regler", "fahrtregler", "drehzahlregler", "elektromotor", "elektromotoren", "außenläufer", "aussenlaeufer", "innenläufer", "innenlaeufer", "kreisel", "beleuchtung", "schalter", "aussenläufer", "outrunner", "inrunner", "elektroantriebe", "lichter", "électronique", "electronique", "variateur", "variateurs", "moteurs", "moteur", "éclairage", "eclairage", "gyroscope", "contrôleur de vol", "contrôleurs de vol", "caméras fpv", "caméra fpv", "interrupteurs", "contrôleur", "controleur", "contrôleurs", "controleurs", "electrónica", "elettronica", "eletrónica", "eletrônica", "variador", "variadores", "regulador", "reguladores", "regolatore", "regolatori", "motores", "motori", "giroscopio", "iluminación", "luces", "luci", "luzes", "connector", "connectors", "connecteur", "connecteurs", "stecker", "steckverbinder", "conector", "conectores", "cabos", "cables", "fichas", "servi", "gimbal", "cavo", "cavi", "ubec"}},
+	{"onderdelen", []string{"train rentrant", "train d'atterrissage", "train d atterrissage", "train atterrissage", "landing gear", "retractable landing gear", "frame kit", "frame kits"}},
 	{"onderdelen", []string{"onderdelen", "onderdeel", "parts", "spare", "spare parts", "repuestos", "toebehoren", "accessoires", "accessories", "blades", "main blades", "tail blades", "paddles", "canopy", "canopies", "upgrade", "upgrades", "banden", "velgen", "wielen", "tires", "tyres", "wheels", "kogellager", "kogellagers", "lagers", "bearing", "tandwiel", "pinion", "pinions", "spur", "spurs", "turnbuckle", "turnbuckles", "aandrijfas", "driveshaft", "draagarm", "schokdemper", "schokdempers", "shocks", "karrosserie", "carrosserie", "body", "bodies", "bodyshell", "chassis onderdelen", "schroeven", "schroevenset", "hardware", "decals", "decal sheet", "propeller", "propellers", "rotorblad", "rotorbladen", "differentieel", "hop-up", "hop up", "tandwielen", "aandrijving", "ersatzteil", "ersatzteile", "tuningteile", "teile", "reifen", "felgen", "räder", "raeder", "kugellager", "zahnrad", "zahnräder", "ritzel", "hauptzahnrad", "luftschraube", "luftschrauben", "klappluftschraube", "klappluftschrauben", "starrluftschrauben", "karosserie", "stoßdämpfer", "dämpfer", "daempfer", "schrauben", "querlenker", "antriebswelle", "rotorblätter", "servohebel", "gestänge", "spinner", "fahrwerk", "einziehfahrwerk", "einziehfahrwerke", "servoersatzteile", "pièce", "pièces", "piece", "pieces", "pièces détachées", "pneu", "pneus", "jantes", "roues", "roulement", "roulements", "pignon", "pignons", "couronne", "couronnes", "carrosseries", "amortisseur", "amortisseurs", "vis", "visserie", "écrous", "ecrous", "hélice", "hélices", "helices", "pales", "cardan", "cardans", "palonniers", "cônes", "options", "triangle", "triangles", "fusée", "fusées", "embrayage", "aileron", "ailerons", "platine", "renfort", "renforts", "biellette", "biellettes", "engrenage", "engrenages", "bague", "bagues", "rondelles", "entretoises", "axe", "axes", "étrier", "étriers", "réservoir", "filtre", "durite", "différentiel", "differentiel", "diff", "choc", "chocs", "roulis", "rotule", "rotules", "ressort", "ressorts", "carter", "noix", "fusee", "chape", "chapes", "guignol", "guignols", "grappe", "pont", "suspension", "slipper", "shock", "brace", "transmission", "recambio", "recambios", "repuesto", "accesorio", "accesorios", "ricambio", "ricambi", "accessori", "peça", "peças", "pecas", "acessórios", "acessorios", "neumáticos", "neumaticos", "ruedas", "llantas", "rodamientos", "piñón", "piñones", "coronas", "amortiguador", "amortiguadores", "carrocería", "carrocerías", "carroceria", "carrocerias", "tornillos", "tornillería", "palas", "gomme", "pneumatici", "ruote", "cerchi", "cuscinetti", "pignone", "pignoni", "ammortizzatore", "ammortizzatori", "carrozzeria", "carrozzerie", "viti", "elica", "eliche", "rodas", "rolamentos", "pinhão", "pinhões", "amortecedores", "carroçaria", "carroçarias", "parafusos", "diferencial", "differenziale", "bujía", "bujías", "bujias", "escape", "escapes", "depósito", "depósitos", "filtro", "filtros", "embraiagem", "embraiagens", "embrague", "embragues", "frizione", "maxilas", "velas", "arranque", "arranques", "glow plug", "glow plugs", "bulkhead", "bumper", "shaft", "shafts", "hub", "hubs", "hub carrier", "hub carriers", "steering block", "steering blocks", "ball end", "ball ends", "king pin", "e-clips", "c-rings", "eixo", "eixos", "rótula", "rótulas", "braço", "braços", "trapecio", "trapecios", "bracci", "braccetto", "braccetti", "chasis", "transmision", "transmisión", "direccion", "dirección", "estructurales", "clutch", "arm", "arms", "gear", "gears", "spring", "springs", "damper", "dampers", "dampener", "joint", "belt", "bushing", "bushings", "washer", "washers", "screw", "screws", "cardanes", "piezas", "pegatinas", "stickers", "cover", "covers", "flybar", "landing gear", "film entelar", "entelado", "asse", "cono", "conos", "tuercas", "cabina", "autoscale", "autoescala", "ingranaggi", "ingranaggio", "molla", "molle", "adesivi", "pale principali", "pale rotore", "coppia pale", "pale coda", "corone", "mozzo", "mozzi", "alberino", "portafusello", "carrello", "ingranaggeria", "lexan", "supporto", "arandela", "arandelas", "öl", "öle", "oel", "dämpferöl", "daempferoel", "differentialöl", "silikonöl", "silicone fluid", "silicone oil", "shock oil", "diff oil", "fett", "schmierstoffe", "auspuff", "aufkleber", "antrieb", "flexwelle", "flexwellen", "balsa", "legname", "listelli", "materiali da costruzione", "beschlagteile", "beschläge", "schiffspropeller", "schiffsschrauben", "schiffsantriebe", "wellenantrieb", "wellenantriebe", "wellenanlage", "stevenrohr", "stevenrohre", "kupplung", "kupplungen", "zahnriemen", "reling", "ruderanlage", "ruderanlagen", "anlenkungen", "kortdüse", "kortduesen", "querstromruder", "werkstoffe", "halbzeug", "halbzeuge", "materialien", "profile", "sperrholz", "messing", "hydraulik", "hydraulikzylinder", "pumpen", "manschette", "manschetten", "faltenbalg", "faltenbälge", "kragen", "kraag", "flugzeug zubehoer", "fahrzeug zubehoer", "auto zubehoer", "drohnen zubehoer", "helikopter zubehoer", "bootsantriebe", "flugzeugzubehör", "flugzeugzubehoer", "bauzubehör", "bauzubehoer"}},
 	{"drones", []string{"drone", "drones", "quadcopter", "multicopter", "fpv", "multikopter", "multicopter", "kopter", "dron", "droni"}},
 	{"helicopters", []string{"helicopter", "helicopters", "helikopter", "heli", "heli's", "hubschrauber", "hélicoptère", "hélicoptères", "helicoptere", "helicopteres", "hélico", "hélicos", "helicóptero", "helicópteros", "helicoptero", "helicopteros", "elicottero", "elicotteri"}},
@@ -37,6 +38,9 @@ var vehicleSlugs = map[string]bool{
 // Classify geeft de slug van onze categorie. De categorie van de webshop
 // (breadcrumbs) weegt het zwaarst, daarna de categorie-hint, de URL en de naam.
 func Classify(breadcrumbs []string, categoryHint, url, name string) string {
+	if isNonRCModel(name) {
+		return "overig"
+	}
 	// "RTR", "BNF" etc. in de naam betekent bijna altijd een compleet model,
 	// ook als er "met accu en lader" achter staat.
 	nameTokens := " " + strings.Join(tokenize(name), " ") + " "
@@ -47,6 +51,7 @@ func Classify(breadcrumbs []string, categoryHint, url, name string) string {
 			break
 		}
 	}
+	weakVehicleContext := false
 	for _, text := range []string{strings.Join(breadcrumbs, " | "), categoryHint, urlPath(url)} {
 		if slug := match(text, false); slug != "" {
 			// Webshops zetten onderdelen vaak in de categorie van het voertuig ("Crawler",
@@ -55,6 +60,10 @@ func Classify(breadcrumbs []string, categoryHint, url, name string) string {
 			if vehicleSlugs[slug] && !complete {
 				if part := partFromName(name); part != "" {
 					return part
+				}
+				if !hasVehicleEvidence(slug, name, text) {
+					weakVehicleContext = true
+					continue
 				}
 			}
 			return slug
@@ -66,10 +75,76 @@ func Classify(breadcrumbs []string, categoryHint, url, name string) string {
 		}
 		return "rc-autos" // compleet model zonder herkenbaar type is vrijwel altijd een auto
 	}
+	if weakVehicleContext {
+		return "overig"
+	}
 	if slug := matchName(name); slug != "" {
 		return slug
 	}
 	return "overig"
+}
+
+// hasVehicleEvidence voorkomt dat een brede voertuigcategorie op zichzelf voldoende is om elk
+// product eronder als RC-model te tonen. Een productnaam, RC-aanduiding of specifieke subcategorie
+// moet de voertuigindeling ondersteunen.
+func hasVehicleEvidence(slug, name, context string) bool {
+	if vehicleSlugs[match(name, true)] {
+		return true
+	}
+	if hasRCSignal(name) || hasRCSignal(context) {
+		return true
+	}
+	words := " " + strings.Join(tokenize(context), " ") + " "
+	for _, term := range vehicleSubtypeTerms[slug] {
+		if strings.Contains(words, " "+term+" ") {
+			return true
+		}
+	}
+	// DJI gebruikt vaak alleen de modelnaam op de productpagina; onderdelen worden hierboven
+	// al herkend en uit de voertuigcategorie gehaald.
+	return slug == "drones" && strings.Contains(" "+strings.Join(tokenize(name), " ")+" ", " dji ")
+}
+
+func hasRCSignal(text string) bool {
+	words := " " + strings.Join(tokenize(text), " ") + " "
+	for _, term := range []string{
+		" rc ", " r c ", " remote control ", " radio control ", " ferngesteuert ",
+		" ferngesteuerte ", " ferngesteuertes ", " radiografisch ", " radiocomandato ",
+		" teledirigido ", " radiocommande ",
+	} {
+		if strings.Contains(words, term) {
+			return true
+		}
+	}
+	return false
+}
+
+var vehicleSubtypeTerms = map[string][]string{
+	"rc-autos":       {"buggy", "crawler", "truggy", "drift", "touring", "rally", "basher", "short course", "monster truck"},
+	"vliegtuigen":    {"warbird", "trainer", "glider", "planeur", "planeurs", "segler", "segelflugzeuge", "kunstflugzeuge", "hotliner", "jets", "planes", "airplanes"},
+	"helicopters":    {"scale heli", "3d heli", "coaxial", "kunstflughelikopter", "helicopters"},
+	"drones":         {"cinewhoop", "racing drone", "freestyle drone", "camera drone", "fpv", "fpv racing", "drones"},
+	"boten":          {"speedboot", "rennboot", "voilier", "zeilboot", "sailboat", "rennschiffe", "arbeitsschiffe", "boats"},
+	"werkvoertuigen": {"graafmachine", "excavator", "bulldozer", "kraan", "crane", "kiepwagen", "kipper", "loader"},
+	"tanks":          {"panzer", "sherman", "leopard", "tiger"},
+}
+
+var nonRCModelTerms = []string{
+	"karton", "kartonnen", "kartonmodell", "pappmodell", "papiermodell", "paper model",
+	"papermodel", "cardboard model", "doos model", "box model", "standmodell", "static model",
+	"plastikmodell", "plastic scale model", "plastic model kit", "plastik modell", "papercraft",
+	"bouwplaat", "bouwplaten", "puzzle model", "puzzelmodel", "non rc", "not rc", "ohne rc",
+	"zonder rc", "without rc", "sans rc", "sin rc",
+}
+
+func isNonRCModel(name string) bool {
+	words := " " + strings.Join(tokenize(name), " ") + " "
+	for _, term := range nonRCModelTerms {
+		if strings.Contains(words, " "+strings.Join(tokenize(term), " ")+" ") {
+			return true
+		}
+	}
+	return false
 }
 
 // partFromName geeft de niet-voertuigcategorie als het eerste herkende keyword in de naam

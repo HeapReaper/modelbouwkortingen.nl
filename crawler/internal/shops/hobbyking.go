@@ -64,7 +64,7 @@ var hobbykingCategories = []struct{ path, label string }{
 	{"aircraft/drones/ready-to-fly", "Drones"},
 	{"aircraft/drones/almost-ready-to-fly", "Drones"},
 	{"aircraft/drones/fpv-racing-drones", "Drones"},
-	{"aircraft/drones/frame-kits", "Drones"},
+	{"aircraft/drones/frame-kits", "Drone frame kits"},
 	{"aircraft/drones/spare-parts", "Drone spare parts"},
 	{"aircraft/drones/propellers", "Drone propellers"},
 	{"aircraft/drones/drone-accessories", "Drone accessories"},

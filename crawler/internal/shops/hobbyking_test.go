@@ -75,7 +75,7 @@ func TestHobbyKingLabels(t *testing.T) {
 		"Planes": "vliegtuigen", "Plane spare parts": "onderdelen", "Helicopters": "helicopters",
 		"Helicopter spare parts": "onderdelen", "Helicopter blades": "onderdelen",
 		"Helicopter accessories": "onderdelen", "Drones": "drones", "Drone spare parts": "onderdelen",
-		"Drone propellers": "onderdelen", "Drone accessories": "onderdelen", "Drone motor": "elektronica",
+		"Drone propellers": "onderdelen", "Drone accessories": "onderdelen", "Drone frame kits": "onderdelen", "Drone motor": "elektronica",
 		"Drone ESC": "elektronica", "Flight controller": "elektronica", "RC cars": "rc-autos",
 		"Car spare parts": "onderdelen", "Boats": "boten", "Boat parts": "onderdelen",
 		"Batteries chargers": "accus-laders", "Motor": "elektronica", "ESC": "elektronica",
