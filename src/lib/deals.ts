@@ -344,6 +344,7 @@ export async function getDealsAfter(
   cursorId: bigint,
   limit: number,
   prefs: DealPreferences = NO_PREFERENCES,
+  options: { excludeBerlinskiTrucks?: boolean } = {},
 ): Promise<Deal[]> {
   if (!isDbConfigured()) return [];
   // De cursor is een JS Date (milliseconden); een deal_since met microseconden binnen dezelfde
@@ -365,6 +366,38 @@ export async function getDealsAfter(
         : {}),
       ...(prefs.minDiscount > 0
         ? { discountPercent: { gte: prefs.minDiscount } }
+        : {}),
+      ...(options.excludeBerlinskiTrucks
+        ? {
+            NOT: {
+              AND: [
+                { shop: { slug: "berlinski" } },
+                {
+                  OR: [
+                    ...[
+                      "truck",
+                      "lkw",
+                      "lastwagen",
+                      "nutzfahrzeug",
+                      "actros",
+                      "arocs",
+                      "scania",
+                      "man tgx",
+                      "eurocargo",
+                    ].flatMap((term) => [
+                      { name: { contains: term, mode: "insensitive" as const } },
+                      {
+                        shopCategory: {
+                          contains: term,
+                          mode: "insensitive" as const,
+                        },
+                      },
+                    ]),
+                  ],
+                },
+              ],
+            },
+          }
         : {}),
     },
     orderBy: [{ dealSince: "asc" }, { id: "asc" }],

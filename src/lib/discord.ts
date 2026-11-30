@@ -319,6 +319,7 @@ export async function postNewDeals(): Promise<DiscordRunResult> {
           sub.cursorProductId,
           DEALS_PER_RUN,
           sub,
+          { excludeBerlinskiTrucks: true },
         ),
         lang,
         BACKGROUND,
