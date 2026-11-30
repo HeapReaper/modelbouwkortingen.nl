@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { CompareCard } from "@/components/compare/CompareResults";
 import { CompareSubmit } from "@/components/compare/CompareSubmit";
 import { PageHeader } from "@/components/core/PageHeader";
+import { ComparisonGuide } from "@/components/home/ComparisonGuide";
 import { Pager } from "@/components/deals/Pager";
 import {
   InputGroup,
@@ -95,6 +96,9 @@ export default async function PartfinderPage({
         <Suspense fallback={<ResultsSkeleton />}>
           <Results searchParams={searchParams} />
         </Suspense>
+      </div>
+      <div className="px-4 pb-10">
+        <ComparisonGuide kind="parts" />
       </div>
     </>
   );
