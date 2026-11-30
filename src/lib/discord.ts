@@ -23,6 +23,20 @@ const BRAND_COLOR = 0xd2161e; // --primary uit globals.css
 const EMBEDS_PER_MESSAGE = 10;
 /** Maximaal zoveel deals per abonnee per ronde (5 minuten); de rest volgt in de volgende ronde. */
 const DEALS_PER_RUN = 50;
+const BERLINSKI_HOST_RE = /(^|\.)modellbau-berlinski\.de$/i;
+
+/** Discord kan Berlinski-foto's niet altijd ophalen; serveer ze via onze eigen host. */
+function discordImageUrl(imageUrl: string): string {
+  try {
+    const image = new URL(imageUrl);
+    if (image.protocol === "https:" && BERLINSKI_HOST_RE.test(image.hostname)) {
+      return `${SITE_URL}/api/afbeelding/berlinski?url=${encodeURIComponent(image.href)}`;
+    }
+  } catch {
+    // Laat ongeldige URL's zoals voorheen ongemoeid; Discord negeert die dan.
+  }
+  return imageUrl;
+}
 
 const WEBHOOK_RE =
   /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/(?:v\d+\/)?webhooks\/(\d{17,20})\/([\w-]{50,100})\/?$/;
@@ -121,7 +135,7 @@ export function dealEmbed(deal: Deal, lang: Locale): DiscordEmbed {
     color: BRAND_COLOR,
     fields,
     ...(deal.imageUrl?.startsWith("http")
-      ? { thumbnail: { url: deal.imageUrl } }
+      ? { thumbnail: { url: discordImageUrl(deal.imageUrl) } }
       : {}),
     footer: { text: "Modelbouwkortingen.nl" },
     ...(deal.dealSince ? { timestamp: deal.dealSince } : {}),
